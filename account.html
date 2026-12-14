@@ -102,7 +102,7 @@ $("#authForm").addEventListener("submit",async e=>{
    else message("Account created. Check your email to confirm your address, then sign in.","success");
   }else{
    const {data,error}=await sb.auth.signInWithPassword({email,password});
-   if(error)throw error;showSession(data.user);
+   if(error)throw error;showSession(data.user);const next=new URLSearchParams(location.search).get("next");if(next==="my-orders.html")location.href="my-orders.html";
   }
  }catch(err){message(err.message||"Something went wrong. Please try again.","error")}
  finally{button.disabled=false}

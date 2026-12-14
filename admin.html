@@ -76,14 +76,22 @@
   const say = (el, t, c) => { el.textContent = t; el.className = "msg" + (c ? " " + c : ""); };
   let editing = null, rows = [];
 
-  const show = id => ["login", "denied", "panel"].forEach(x => $("#" + x).hidden = x !== id);
+  const show = id => { ["login", "denied", "panel"].forEach(x => $("#" + x).hidden = x !== id); $("#previewPanel").hidden = true; };
+  function tab(which){
+    if(which==="preview"){ $("#login").hidden=true; $("#denied").hidden=true; $("#panel").hidden=true; $("#previewPanel").hidden=false; }
+    else { $("#previewPanel").hidden=true; gate(); }
+    $("#adminTab").classList.toggle("ghost",which!=="admin");
+    $("#previewTab").classList.toggle("ghost",which!=="preview");
+  }
+  $("#adminTab").addEventListener("click",()=>tab("admin"));
+  $("#previewTab").addEventListener("click",()=>tab("preview"));
 
   async function gate() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return show("login");
     const { data, error } = await sb.rpc("is_admin");
     if (error || data !== true) return show("denied");
-    show("panel"); tab("admin"); load();
+    show("panel"); $("#adminTab").classList.remove("ghost"); $("#previewTab").classList.add("ghost"); load();
   }
 
   $("#login").addEventListener("submit", async e => {
@@ -93,7 +101,7 @@
     if (error) return say($("#lmsg"), "Wrong email or password.", "err");
     say($("#lmsg"), ""); $("#pw").value = ""; gate();
   });
-  const signOut = async () => { await sb.auth.signOut(); gate(); };
+  const signOut = async () => { await sb.auth.signOut(); show("login"); };
   $("#out1").onclick = signOut; $("#out2").onclick = signOut;
 
   async function load() {
