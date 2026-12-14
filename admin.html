@@ -70,7 +70,7 @@
   const $ = s => document.querySelector(s);
   const cfg = window.SITE_CONFIG || {};
   if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.indexOf("YOUR_") === 0) { $("#nocfg").hidden = false; return; }
-  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage } });
   const BUCKET = "project-images";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const say = (el, t, c) => { el.textContent = t; el.className = "msg" + (c ? " " + c : ""); };
@@ -86,8 +86,9 @@
   $("#adminTab").addEventListener("click",()=>tab("admin"));
   $("#previewTab").addEventListener("click",()=>tab("preview"));
 
-  async function gate() {
-    const { data: { session } } = await sb.auth.getSession();
+  async function gate(sessionOverride) {
+    let session = sessionOverride;
+    if (sessionOverride === undefined) { const { data } = await sb.auth.getSession(); session = data.session; }
     if (!session) return show("login");
     const { data, error } = await sb.rpc("is_admin");
     if (error || data !== true) return show("denied");
@@ -97,11 +98,11 @@
   $("#login").addEventListener("submit", async e => {
     e.preventDefault();
     say($("#lmsg"), "Signing in...");
-    const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+    const { data, error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
     if (error) return say($("#lmsg"), "Wrong email or password.", "err");
-    say($("#lmsg"), ""); $("#pw").value = ""; gate();
+    say($("#lmsg"), ""); $("#pw").value = ""; gate(data.session);
   });
-  const signOut = async () => { await sb.auth.signOut(); show("login"); };
+  const signOut = async () => { await sb.auth.signOut({ scope: "local" }); show("login"); };
   $("#out1").onclick = signOut; $("#out2").onclick = signOut;
 
   async function load() {
@@ -177,7 +178,11 @@
     $("#save").disabled = false;
   });
 
-  gate();
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      Promise.resolve().then(() => gate(session));
+    }
+  });
 })();
 </script>
 </body>
