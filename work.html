@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Thunder Creative Studio</title>
+<meta name="description" content="Concept designs, concept websites and presentation design by Thunder Creative Studio.">
+<meta name="theme-color" content="#08162E">
+<meta property="og:title" content="Work | Thunder Creative Studio">
+<meta property="og:description" content="Concept designs, concept websites and presentation design by Thunder Creative Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
+<button class="up" id="up" aria-label="Back to top"><svg viewBox="0 0 200 320"><path d="M130 0 20 180h60L55 320 185 120h-65z"/></svg></button>
+
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a>
+  <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" class="on">Work</a><a href="account.html">Account</a><a href="my-orders.html">My Orders</a><a href="contact.html">Contact</a></div>
+  <div class="navr"><a class="btn" href="contact.html">Start a project</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</nav></div></header>
+
+<main id="top">
+<section id="portfolio-empty"><div class="wrap" style="text-align:center;max-width:760px"><p class="tag">Portfolio update</p><h2>New work is on the way.</h2><p class="lead" style="margin:18px auto 0">We’re preparing the portfolio. Real projects will appear here as they’re added by the studio.</p></div></section>
+<section id="work"><div class="wrap">
+  <div data-section>
+    <p class="tag">Real projects</p>
+    <h2>Client work</h2>
+    <p class="lead">Projects delivered for real brands and businesses.</p>
+    <div class="work f" id="real-work"></div>
+  </div>
+  <div data-section style="margin-top:48px">
+    <p class="tag">Selected work</p>
+    <h2 style="margin-top:0">Concept designs</h2>
+    <p class="lead">Experimental work created to explore different industries, visual styles and creative directions.</p>
+    <div class="work f" id="concept-design"></div>
+  </div>
+  <div data-section style="margin-top:48px">
+    <p class="tag">Web development</p>
+    <h2 style="margin-top:0">Concept websites</h2>
+    <p class="lead">Responsive website concepts created to explore layout, visual direction and digital experiences.</p>
+    <div class="work t" id="concept-web"></div>
+  </div>
+</div></section>
+<section class="alt"><div class="wrap pres">
+  <div>
+    <p class="tag">Presentation design</p>
+    <h2>Stories. Structured. Beautifully.</h2>
+    <p class="lead" style="margin:0">Professional presentations designed to make ideas clearer, stronger and easier to remember. From business decks to academic projects, every slide follows one visual system.</p>
+    <div class="pills"><span>PowerPoint</span><span>Google Slides</span><span>Pitch decks</span><span>Academic</span></div>
+    <a class="btn" href="contact.html?service=Presentation%20design">Start a presentation</a>
+  </div>
+  <div class="slides" tabindex="0" aria-label="Sample slides">
+    <div class="slide s1"><small>THUNDER / 01</small><b>Building the next big idea.</b><span>Thunder Creative Studio</span></div>
+    <div class="slide s2"><small>THUNDER / 02 · CLEAR STRUCTURE</small><b>One idea. One slide.</b><span>Strong hierarchy keeps every message simple and easy to follow.</span></div>
+    <div class="slide s3"><small>THUNDER / 03 · PRESENT WITH</small><b>Confidence.</b><span>Thunder Creative Studio</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="index.html" style="font-size:1.5rem;color:var(--text)">THUNDER<small>CREATIVE STUDIO</small></a><p style="margin-top:12px">Cairo, Egypt<br>Graphic · Presentation · Web<br>© 2026 Thunder Creative Studio</p></div>
+    <div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a></div>
+</div></footer>
+
+<script>
+(function(){
+var m=document.getElementById("menu"),l=document.querySelector(".links");
+if(m&&l){
+  m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+  l.addEventListener("click",function(e){if(e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}});
+}
+var h=document.getElementById("hero");
+if(h){
+  var b=document.getElementById("bolt"),s=b.firstElementChild,f=document.getElementById("flash"),
+      rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  h.addEventListener("pointermove",function(e){
+    var r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    h.style.setProperty("--mx",x+"px");h.style.setProperty("--my",y+"px");
+    if(!rm){b.style.setProperty("--bx",((x/r.width-.5)*-26)+"px");b.style.setProperty("--by",((y/r.height-.5)*-18)+"px")}
+  });
+  // a tap is the visitor's own action, so the strike plays even if the phone has animations reduced
+  h.addEventListener("click",function(e){
+    if(e.target.closest("a,button"))return;
+    if(s.animate)s.animate([{opacity:0,transform:"translateY(-60px) scale(.95)"},{opacity:1,offset:.3},{opacity:.35,offset:.45},{opacity:1,offset:.6},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.9,.2,1)"});
+    if(f.animate)f.animate([{opacity:rm?.15:.5},{opacity:0}],{duration:450});
+  });
+}
+})();
+</script>
+<script src="config.js"></script>
+<script src="projects.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

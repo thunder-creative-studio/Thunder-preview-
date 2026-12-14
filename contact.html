@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project | Thunder Creative Studio</title>
+<meta name="description" content="Tell us what you need. Thunder reviews every request and replies using the details you give.">
+<meta name="theme-color" content="#08162E">
+<meta property="og:title" content="Start a project | Thunder Creative Studio">
+<meta property="og:description" content="Tell us what you need. Thunder reviews every request and replies using the details you give.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
+<button class="up" id="up" aria-label="Back to top"><svg viewBox="0 0 200 320"><path d="M130 0 20 180h60L55 320 185 120h-65z"/></svg></button>
+
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a>
+  <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="account.html">Account</a><a href="my-orders.html">My Orders</a><a href="contact.html" class="on">Contact</a></div>
+  <div class="navr"><a class="btn" href="contact.html">Start a project</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</nav></div></header>
+
+<main id="top">
+<section id="order"><div class="wrap">
+  <p class="tag">Start a project</p>
+  <h2>Let's create something bold.</h2>
+  <p class="lead">All project requests, quotes and updates stay inside your Thunder account. No need to send a separate email or share your phone number.</p>
+  <div class="card" style="max-width:760px;margin:28px auto;padding:clamp(24px,4vw,40px)">
+    <p class="k">Your project workspace</p>
+    <h3>Submit your request online.</h3>
+    <p>Sign in or create an account, then open My Orders to describe your project. We’ll review your brief, discuss the details with you in your account and agree on the final price before payment.</p>
+    <div class="row" style="margin-top:22px">
+      <a class="btn" href="my-orders.html">Go to My Orders</a>
+      <a class="btn ghost" href="account.html">Sign in / Create account</a>
+    </div>
+  </div>
+  <p class="note" style="text-align:center">For account or website support only: <a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a></p>
+</div></section>
+<section id="about" class="alt"><div class="wrap about">
+  <div>
+    <p class="tag">About Thunder</p>
+    <h2>Small studio. Big ambition.</h2>
+    <p>Thunder Creative Studio combines graphic design, presentation design and website development to help businesses build a stronger visual presence.</p>
+    <p>Every project is built around the brand, audience and goal, not copied from a generic template.</p>
+      </div>
+  
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="index.html" style="font-size:1.5rem;color:var(--text)">THUNDER<small>CREATIVE STUDIO</small></a><p style="margin-top:12px">Cairo, Egypt<br>Graphic · Presentation · Web<br>© 2026 Thunder Creative Studio</p></div>
+    <div><h4>Support</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a></div>
+</div></footer>
+
+<script>
+(function(){
+var m=document.getElementById("menu"),l=document.querySelector(".links");
+if(m&&l){
+  m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+  l.addEventListener("click",function(e){if(e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}});
+}
+var h=document.getElementById("hero");
+if(h){
+  var b=document.getElementById("bolt"),s=b.firstElementChild,f=document.getElementById("flash"),
+      rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  h.addEventListener("pointermove",function(e){
+    var r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    h.style.setProperty("--mx",x+"px");h.style.setProperty("--my",y+"px");
+    if(!rm){b.style.setProperty("--bx",((x/r.width-.5)*-26)+"px");b.style.setProperty("--by",((y/r.height-.5)*-18)+"px")}
+  });
+  // a tap is the visitor's own action, so the strike plays even if the phone has animations reduced
+  h.addEventListener("click",function(e){
+    if(e.target.closest("a,button"))return;
+    if(s.animate)s.animate([{opacity:0,transform:"translateY(-60px) scale(.95)"},{opacity:1,offset:.3},{opacity:.35,offset:.45},{opacity:1,offset:.6},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.9,.2,1)"});
+    if(f.animate)f.animate([{opacity:rm?.15:.5},{opacity:0}],{duration:450});
+  });
+}
+})();
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>
