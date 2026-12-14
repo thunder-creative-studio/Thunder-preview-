@@ -40,36 +40,28 @@ async function loadConversation(o){const el=$("#conv-"+o.id);const {data,error}=
 $("#orders").addEventListener("submit",async e=>{const form=e.target.closest("form[data-order]");if(!form)return;e.preventDefault();const input=form.elements.body,body=input.value.trim();if(!body)return;const {error}=await db.from("order_messages").insert({order_id:form.dataset.order,sender_id:user.id,body});if(error){alert("Message could not be sent.");return}await loadConversation(orders.find(o=>o.id===form.dataset.order))});
 
 const questionSets={
-graphic:{title:"Graphic design brief",questions:[
+graphic:{title:"Graphic design",questions:[
 ["kind","What do you need designed?","select",["Social media post","Story / Reel cover","Logo / brand identity","Advertisement / campaign","Flyer / poster","Menu / brochure","Other"]],
-["platform","Where will it be used?","select",["Instagram","Facebook","TikTok","Print","Website","Multiple platforms","Other"]],
-["quantity","How many designs?","text","e.g. 5 posts and 3 stories"],
-["size","What size or dimensions?","text","e.g. 1080 × 1080 px, A4"],
-["content","Is the text/content ready?","select",["Yes, everything is ready","Partly ready","I need help creating it"]],
-["brand","Do you have a logo, colours, or brand guide?","select",["Yes, I can provide them","Some of them","No, I need help"]],
-["style","Describe the style or share reference links.","textarea","Colours, mood, examples, links…"]
+["details","Platform, quantity and size","textarea","e.g. 5 Instagram posts, 1080 × 1080 px"],
+["content","Is your text and branding ready?","select",["Yes, everything is ready","Some things are ready","I need help"]],
+["style","Describe the style or share examples","textarea","Colours, ideas, links or references…"]
 ]},
-presentation:{title:"Presentation design brief",questions:[
-["purpose","What is the presentation for?","select",["Business / company","School / university","Pitch / proposal","Training / workshop","Event","Other"]],
-["slides","How many slides?","text","Approximate number of slides"],
-["audience","Who will view it?","text","e.g. customers, teachers, investors"],
-["content","Is the content ready?","select",["Yes, all content is ready","I have notes / outline","I need help with content"]],
-["format","Which format do you need?","select",["PowerPoint","Google Slides","PDF","Not sure yet"]],
-["style","What visual style do you prefer?","textarea","Brand colours, examples, references…"]
+presentation:{title:"Presentation",questions:[
+["purpose","What is it for?","select",["Business","School / university","Pitch / proposal","Training / workshop","Event","Other"]],
+["details","How many slides and who is the audience?","textarea","e.g. 12 slides for potential customers"],
+["content","Is your content ready?","select",["Yes, all ready","I have notes / an outline","I need help"]],
+["style","Preferred format and visual style","textarea","PowerPoint / PDF, colours, examples…"]
 ]},
-website:{title:"Website development brief",questions:[
-["kind","What type of website?","select",["Business website","Portfolio","Online store","Landing page","Booking website","Other"]],
-["pages","Which pages do you need?","textarea","e.g. Home, About, Services, Contact…"],
-["features","What features should it include?","textarea","e.g. Sign-in, payments, booking, dashboard…"],
-["content","Do you have text and images ready?","select",["Yes","Some content is ready","No, I need help"]],
-["domain","Do you have a domain and hosting?","select",["Both","Domain only","Hosting only","Neither","Not sure"]],
-["references","Share websites you like or describe the style.","textarea","Links and design preferences…"]
+website:{title:"Website",questions:[
+["kind","What type of website do you need?","select",["Business website","Portfolio","Online store","Landing page","Booking website","Other"]],
+["details","Pages and features you need","textarea","e.g. Home, About, sign-in, online payments…"],
+["content","Do you have text and images ready?","select",["Yes","Some content is ready","I need help"]],
+["references","Domain, hosting or example websites","textarea","Share what you have or links you like…"]
 ]},
-other:{title:"Custom project brief",questions:[
+other:{title:"Other project",questions:[
 ["request","What do you need?","textarea","Describe your project…"],
-["deliverables","What should we deliver?","textarea","List expected files, formats, or results…"],
-["deadline","When do you need it?","text","Preferred deadline"],
-["references","Share examples or references.","textarea","Links or details…"]
+["deliverables","What should we deliver?","textarea","Files, formats or expected result…"],
+["deadline","When do you need it?","text","Your preferred deadline or write Flexible"]
 ]}
 };
 function renderQuestions(type){
