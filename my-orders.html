@@ -7,7 +7,7 @@
 <main><section><div class="wrap portal"><p class="tag">Customer area</p><h1>My orders</h1><p class="lead">Place custom requests, receive your quote, and discuss project details securely in your account.</p><div class="panel"><h2>Ready-made services</h2><p class="muted">These services have fixed prices. Online checkout will be activated after the payment provider is selected.</p><div id="services" class="service-grid"><p class="muted">Loading services…</p></div></div>
 <div class="panel"><h2>Request a custom project</h2><p class="muted">No payment is taken now. We'll review your brief, discuss it with you here, and send a final quote before payment.</p>
 <form id="customForm"><label class="field">Choose a service<select id="serviceType" required><option value="">Select a service</option><option value="graphic">Graphic Design</option><option value="presentation">Presentation Design</option><option value="website">Website Development</option><option value="other">Other / Custom Request</option></select></label><div id="serviceQuestions" class="question-area"><p class="muted">Choose a service above to see its questions.</p></div><label class="field">Project name<input id="title" required maxlength="120" placeholder="e.g. Restaurant brand launch"></label><label class="field">Budget (optional)<input id="budget" maxlength="120" placeholder="Your estimated budget (EGP)"></label><button class="btn" id="submitCustom">Send request</button><p id="formMsg" class="muted" role="status"></p></form></div>
-<div id="signedOut" class="panel hidden"><h2>Sign in to continue</h2><p class="muted">You need a customer account to submit and track orders.</p><a class="btn" href="account.html?next=my-orders.html">Sign in / Create account</a><p class="muted">You can complete the questions first. Sign in is required only when submitting.</p></div>
+<div id="signedOut" class="panel hidden"><h2>Sign in to continue</h2><p class="muted">You need a customer account to submit and track orders.</p><a class="btn" href="account.html" target="_blank" rel="noopener">Sign in / Create account</a><p class="muted">You can complete the questions first. Sign in is required only when submitting.</p></div>
 <div id="customerArea" class="hidden">
 
 
@@ -96,6 +96,6 @@ $("#customForm").addEventListener("submit",async e=>{
  $("#formMsg").textContent="Request sent. No payment is due yet. We'll reply in your order conversation.";
  $("#customForm").reset();$("#serviceQuestions").innerHTML='<p class="muted">Choose a service above to see its questions.</p>';btn.disabled=false;await loadOrders();
 });
-db.auth.onAuthStateChange((_e,s)=>{if(!s){$("#customerArea").classList.add("hidden");$("#signedOut").classList.remove("hidden")}});start();
+db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;if(user){$("#customerArea").classList.remove("hidden");$("#signedOut").classList.add("hidden");loadOrders()}else{$("#customerArea").classList.add("hidden");$("#signedOut").classList.remove("hidden")}});start();
 })();
 </script></body></html>
