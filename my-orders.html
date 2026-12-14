@@ -16,7 +16,7 @@
 <footer><div class="wrap"><div><a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a><p>© 2026 Thunder Creative Studio</p></div><div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a></div></div></footer>
 <script>
 (()=>{const $=s=>document.querySelector(s),cfg=window.SITE_CONFIG||{};if(!window.supabase||!cfg.SUPABASE_URL){$("#signedOut").classList.remove("hidden");return}
-const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);let user=null,orders=[];
+const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});let user=null,orders=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=(v,c="EGP")=>v==null?"Awaiting quote":new Intl.NumberFormat("en-EG",{style:"currency",currency:c}).format(Number(v));
 const safeUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}};
