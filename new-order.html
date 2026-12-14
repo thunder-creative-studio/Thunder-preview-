@@ -69,7 +69,7 @@ $("#customForm").addEventListener("submit",async e=>{
  const {error}=await db.from("orders").insert({customer_id:user.id,order_type:"custom",title:$("#title").value.trim(),description,customer_budget:$("#budget").value.trim()||null,status:"pending_review",payment_status:"unpaid"}).select("id").single();
  if(error){$("#formMsg").textContent="Could not submit request: "+error.message;btn.disabled=false;return}
  $("#formMsg").textContent="Request sent. No payment is due yet. We'll reply in your order conversation.";
- $("#customForm").reset();$("#serviceQuestions").innerHTML='<p class="muted">Choose a service above to see its questions.</p>';btn.disabled=false;await loadOrders();
+ $("#customForm").reset();$("#serviceQuestions").innerHTML='<p class="muted">Choose a service above to see its questions.</p>';btn.disabled=false;
 });
 start();
 })();
