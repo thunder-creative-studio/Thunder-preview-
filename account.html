@@ -88,7 +88,7 @@ async function showSession(user){
   if(user.email?.toLowerCase()==="thunderx.5342@gmail.com")$("#adminLinks").hidden=false;
  }
 }
-async function refresh(){const {data,error}=await sb.auth.getUser();if(error){showSession(null);return}showSession(data.user)}
+async function refresh(){const {data,error}=await sb.auth.getSession();if(error){message("Could not restore your session. Please refresh the page.","error");return}showSession(data.session?.user||null)}
 $("#authForm").addEventListener("submit",async e=>{
  e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;
  const button=$("#submitButton");button.disabled=true;message(mode==="signup"?"Creating your account...":"Signing in...");
