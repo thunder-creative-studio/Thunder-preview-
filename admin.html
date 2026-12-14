@@ -22,6 +22,12 @@
 .btn.sm{padding:7px 12px;font-size:.82rem;border-radius:8px}.btn.danger{border-color:#7a2b2b;color:#ff9a9a}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .prev{max-width:140px;border-radius:10px;margin:8px 0 14px}
+.admin-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 28px}
+.admin-shortcut{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;min-width:0}
+.admin-shortcut.current{border-color:var(--bolt);background:linear-gradient(145deg,#102d50,#0a1b32)}
+.admin-shortcut span:nth-child(2){display:grid;gap:3px;min-width:0}.admin-shortcut small{color:var(--muted);line-height:1.45}
+.shortcut-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#17385c;color:var(--bolt);font-size:1.4rem;flex:none}
+.shortcut-arrow{margin-left:auto;font-size:1.7rem;color:var(--bolt)}.shortcut-current{margin-left:auto;font-size:.72rem;color:var(--bolt);white-space:nowrap}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -46,7 +52,10 @@
 <div id="denied" class="box" hidden><h2>No access</h2><p class="msg">This account is not an admin.</p><button class="btn ghost" id="out1" style="margin-top:14px">Sign out</button></div>
 
 <div id="previewPanel" hidden style="min-height:78vh"><div class="top"><div><p class="tag" style="margin:0">Customer view</p><h2 style="margin:0">Website preview</h2></div><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Open in new tab</a></div><iframe title="Website preview" src="index.html" style="width:100%;height:78vh;border:1px solid var(--line);border-radius:16px;background:var(--bg)"></iframe></div><div id="panel" hidden>
-  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Manage your studio</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div><div class="box" style="max-width:none;margin-bottom:20px"><h3>Orders & services</h3><p class="msg">Review customer requests, their answers, and manage services.</p><a class="btn" href="admin-orders.html">Open Orders & Services</a></div><h2 style="text-align:center;margin:24px 0">Portfolio management</h2>
+  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Manage your studio</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div><div class="admin-shortcuts">
+    <a class="admin-shortcut" href="admin-orders.html"><span class="shortcut-icon">☷</span><span><b>Orders & Services</b><small>Customer requests, replies, prices and service list</small></span><span class="shortcut-arrow">›</span></a>
+    <div class="admin-shortcut current"><span class="shortcut-icon">▧</span><span><b>Portfolio</b><small>Add, edit or remove the projects shown on your website</small></span><span class="shortcut-current">You are here</span></div>
+  </div><h2 style="margin:30px 0 12px">Portfolio</h2>
   <form id="pf" class="box">
     <h3 id="ftitle">Add project</h3>
     <label>Name<input type="text" id="name" required maxlength="80"></label>
