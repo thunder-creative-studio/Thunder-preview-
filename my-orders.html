@@ -1,13 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Orders | Thunder Creative Studio</title><meta name="theme-color" content="#071326"><link rel="stylesheet" href="style.css"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-.portal{max-width:1000px;margin:auto}.panel{background:#0c1d34;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}.field{display:grid;gap:7px;margin:12px 0}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #304a69;background:#08182c;color:var(--text);font:inherit}.field textarea{min-height:100px}.question-area{display:grid;gap:12px;padding:16px;border:1px dashed var(--line);border-radius:14px}.question-area .field{margin:0}.question-area h3{margin:4px 0}.service-grid,.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.service,.order{border:1px solid var(--line);border-radius:14px;padding:16px;background:#102541}.muted{color:var(--muted)}.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:.78rem}.conversation{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.message{padding:10px 12px;border-radius:12px;background:#142b47;margin:8px 0;overflow-wrap:anywhere}.message.admin{border-left:3px solid var(--bolt)}.message small{display:block;color:var(--muted);margin-top:4px}.reply{display:flex;gap:8px;margin-top:10px}.reply input{flex:1;min-width:0;padding:10px;border-radius:9px;border:1px solid var(--line);background:#071629;color:var(--text)}.hidden{display:none!important}
+.portal{max-width:1000px;margin:auto}.panel{background:#0c1d34;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}.field{display:grid;gap:7px;margin:12px 0}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #304a69;background:#08182c;color:var(--text);font:inherit}.field textarea{min-height:100px}.question-area{display:grid;gap:12px;padding:16px;border:1px dashed var(--line);border-radius:14px}.question-area .field{margin:0}.question-area h3{margin:4px 0}.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.orders{display:grid;grid-template-columns:1fr;gap:14px}.service,.order{border:1px solid var(--line);border-radius:14px;padding:16px;background:#102541}.order{padding:0;overflow:hidden}.order summary{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}.order summary::-webkit-details-marker{display:none}.order summary::after{content:"+";color:var(--bolt);font-size:1.5rem}.order[open] summary::after{content:"−"}.order-summary-main{min-width:0}.order-summary-main strong{display:block;overflow-wrap:anywhere}.order-summary-main small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}.order-details{border-top:1px solid var(--line);padding:18px 20px}.order-details p{margin:9px 0;overflow-wrap:anywhere}.muted{color:var(--muted)}.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:.78rem}.conversation{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.message{padding:10px 12px;border-radius:12px;background:#142b47;margin:8px 0;overflow-wrap:anywhere}.message.admin{border-left:3px solid var(--bolt)}.message small{display:block;color:var(--muted);margin-top:4px}.reply{display:flex;gap:8px;margin-top:10px}.reply input{flex:1;min-width:0;padding:10px;border-radius:9px;border:1px solid var(--line);background:#071629;color:var(--text)}.hidden{display:none!important}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a><div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="my-orders.html" class="on">My Orders</a></div><div class="navr"><a class="account-link" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.5-3.6 3.2-5.5 7.2-5.5s6.7 1.9 7.2 5.5"></path></svg></a></div></nav></div></header>
-<main><section><div class="wrap portal"><p class="tag">Customer area</p><h1>My orders</h1><p class="lead">Place custom requests, receive your quote, and discuss project details securely in your account.</p><div class="panel"><h2>Ready-made services</h2><p class="muted">These services have fixed prices. Online checkout will be activated after the payment provider is selected.</p><div id="services" class="service-grid"><p class="muted">Loading services…</p></div></div>
-<div class="panel"><h2>Request a custom project</h2><p class="muted">No payment is taken now. We'll review your brief, discuss it with you here, and send a final quote before payment.</p>
-<form id="customForm"><label class="field">Choose a service<select id="serviceType" required><option value="">Select a service</option><option value="graphic">Graphic Design</option><option value="presentation">Presentation Design</option><option value="website">Website Development</option><option value="other">Other / Custom Request</option></select></label><div id="serviceQuestions" class="question-area"><p class="muted">Choose a service above to see its questions.</p></div><label class="field">Project name<input id="title" required maxlength="120" placeholder="e.g. Restaurant brand launch"></label><label class="field">Budget (optional)<input id="budget" maxlength="120" placeholder="Your estimated budget (EGP)"></label><button class="btn" id="submitCustom">Send request</button><p id="formMsg" class="muted" role="status"></p></form></div>
-<div id="signedOut" class="panel hidden"><h2>Sign in to continue</h2><p class="muted">You need a customer account to submit and track orders.</p><a class="btn" href="account.html" target="_blank" rel="noopener">Sign in / Create account</a><p class="muted">You can complete the questions first. Sign in is required only when submitting.</p></div>
+<main><section><div class="wrap portal"><p class="tag">Customer area</p><h1>My orders</h1><p class="lead">Your requests in one place. Open an order to see its details and conversation.</p><p><a class="btn" href="new-order.html">Start a new project</a></p><div id="signedOut" class="panel hidden"><h2>Sign in to view your orders</h2><p class="muted">Your order history is available after you sign in.</p><a class="btn" href="account.html" target="_blank" rel="noopener">Sign in / Create account</a></div>
 <div id="customerArea" class="hidden">
 
 
@@ -21,7 +18,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const money=(v,c="EGP")=>v==null?"Awaiting quote":new Intl.NumberFormat("en-EG",{style:"currency",currency:c}).format(Number(v));
 const safeUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}};
 async function applySession(session){const nextUser=session?.user||null;const changed=user?.id!==nextUser?.id;user=nextUser;if(!user){$("#customerArea").classList.add("hidden");$("#signedOut").classList.remove("hidden");return}$("#signedOut").classList.add("hidden");$("#customerArea").classList.remove("hidden");if(changed)await loadOrders()}
-async function start(){await loadServices();const {data,error}=await db.auth.getSession();if(error){$("#signedOut").classList.remove("hidden");return}await applySession(data.session)}
+async function start(){const {data,error}=await db.auth.getSession();if(error){$("#signedOut").classList.remove("hidden");return}await applySession(data.session)}
 db.auth.onAuthStateChange((event,session)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT","TOKEN_REFRESHED","USER_UPDATED"].includes(event))Promise.resolve().then(()=>applySession(session))});
 async function loadServices(){const {data,error}=await db.from("services").select("id,name,description,category,price,currency").eq("active",true).order("sort_order");$("#services").innerHTML=error?'<p class="muted">Could not load services.</p>':data.length?data.map(s=>'<article class="service"><h3>'+esc(s.name)+'</h3><p class="muted">'+esc(s.description)+'</p><strong>'+money(s.price,s.currency)+'</strong><p class="muted">Online payment setup is pending provider selection.</p></article>').join(""):'<div class="empty-state"><h3>Coming soon</h3><p class="muted">We’re preparing our ready-made services. Check back soon!</p></div>'}
 async function loadOrders(){
@@ -32,64 +29,11 @@ async function loadOrders(){
  $("#orders").innerHTML=orders.map(o=>{
   const payUrl=safeUrl(o.payment_url);
   const paymentAction=o.payment_status==="paid"?'<p class="muted">Payment received.</p>':payUrl&&(o.status==="awaiting_payment"||o.status==="payment_pending")?'<p><a class="btn" href="'+esc(payUrl)+'" target="_blank" rel="noopener">Pay online</a></p>':(o.status==="awaiting_payment"||o.status==="payment_pending")?'<p class="muted">Your quote is ready. The online payment link will appear here once checkout is set up.</p>':"";
-  return '<article class="order"><h3>'+esc(o.title)+'</h3><p class="muted">'+esc(o.order_number)+' · '+(o.order_type==="custom"?"Custom request":"Ready-made")+'</p><p>'+esc(o.description)+'</p><p><span class="status">'+esc(o.status.replaceAll("_"," "))+'</span></p><p><b>Quote:</b> '+money(o.total_amount,o.currency)+'</p><p class="muted">Payment: '+esc(o.payment_status)+'</p>'+paymentAction+'<div class="conversation" id="conv-'+o.id+'"><p class="muted">Loading conversation…</p></div></article>';
+  const date=new Date(o.created_at).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+  return '<details class="order"><summary><span class="order-summary-main"><strong>'+esc(o.title)+'</strong><small>'+date+'</small></span><span class="status">'+esc(o.status.replaceAll("_"," "))+'</span></summary><div class="order-details"><p class="muted">'+esc(o.order_number)+' · '+(o.order_type==="custom"?"Custom request":"Ready-made")+'</p><p>'+esc(o.description)+'</p><p><b>Quote:</b> '+money(o.total_amount,o.currency)+'</p><p class="muted">Payment: '+esc(o.payment_status)+'</p>'+paymentAction+'<div class="conversation" id="conv-'+o.id+'"><p class="muted">Loading conversation…</p></div></div></details>';
  }).join("");
  for(const o of orders)await loadConversation(o)
 }
 async function loadConversation(o){const el=$("#conv-"+o.id);const {data,error}=await db.from("order_messages").select("id,sender_id,body,created_at").eq("order_id",o.id).order("created_at");if(error){el.textContent="Conversation unavailable.";return}el.innerHTML='<h4>Project conversation</h4>'+(data||[]).map(m=>'<div class="message '+(m.sender_id===user.id?"":"admin")+'">'+esc(m.body)+'<small>'+(m.sender_id===user.id?"You":"Thunder team")+' · '+new Date(m.created_at).toLocaleString()+'</small></div>').join("")+'<form class="reply" data-order="'+o.id+'"><input name="body" maxlength="5000" required placeholder="Write a message…"><button class="btn" type="submit">Send</button></form>'}
-$("#orders").addEventListener("submit",async e=>{const form=e.target.closest("form[data-order]");if(!form)return;e.preventDefault();const input=form.elements.body,body=input.value.trim();if(!body)return;const {error}=await db.from("order_messages").insert({order_id:form.dataset.order,sender_id:user.id,body});if(error){alert("Message could not be sent.");return}await loadConversation(orders.find(o=>o.id===form.dataset.order))});
-
-const questionSets={
-graphic:{title:"Graphic design",questions:[
-["kind","What do you need designed?","select",["Social media post","Story / Reel cover","Logo / brand identity","Advertisement / campaign","Flyer / poster","Menu / brochure","Other"]],
-["details","Platform, quantity and size","textarea","e.g. 5 Instagram posts, 1080 × 1080 px"],
-["content","Is your text and branding ready?","select",["Yes, everything is ready","Some things are ready","I need help"]],
-["style","Describe the style or share examples","textarea","Colours, ideas, links or references…"]
-]},
-presentation:{title:"Presentation",questions:[
-["purpose","What is it for?","select",["Business","School / university","Pitch / proposal","Training / workshop","Event","Other"]],
-["details","How many slides and who is the audience?","textarea","e.g. 12 slides for potential customers"],
-["content","Is your content ready?","select",["Yes, all ready","I have notes / an outline","I need help"]],
-["style","Preferred format and visual style","textarea","PowerPoint / PDF, colours, examples…"]
-]},
-website:{title:"Website",questions:[
-["kind","What type of website do you need?","select",["Business website","Portfolio","Online store","Landing page","Booking website","Other"]],
-["details","Pages and features you need","textarea","e.g. Home, About, sign-in, online payments…"],
-["content","Do you have text and images ready?","select",["Yes","Some content is ready","I need help"]],
-["references","Domain, hosting or example websites","textarea","Share what you have or links you like…"]
-]},
-other:{title:"Other project",questions:[
-["request","What do you need?","textarea","Describe your project…"],
-["deliverables","What should we deliver?","textarea","Files, formats or expected result…"],
-["deadline","When do you need it?","text","Your preferred deadline or write Flexible"]
-]}
-};
-function renderQuestions(type){
- const box=$("#serviceQuestions"),set=questionSets[type];
- if(!set){box.innerHTML='<p class="muted">Choose a service above to see its questions.</p>';return}
- box.innerHTML='<h3>'+set.title+'</h3>'+set.questions.map(([name,label,kind,opts])=>{
- const control=kind==="select"?'<select name="'+name+'" required><option value="">Choose an answer</option>'+opts.map(v=>'<option>'+v+'</option>').join("")+'</select>':kind==="textarea"?'<textarea name="'+name+'" required maxlength="2000" placeholder="'+opts+'"></textarea>':'<input name="'+name+'" required maxlength="300" placeholder="'+opts+'">';
- return '<label class="field">'+label+control+'</label>';
- }).join("");
-}
-$("#serviceType").addEventListener("change",e=>renderQuestions(e.target.value));
-const preset=new URLSearchParams(location.search).get("service");
-if(preset&&questionSets[preset]){$("#serviceType").value=preset;renderQuestions(preset)}
-$("#customForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=$("#submitCustom"),type=$("#serviceType").value;
- if(!user){$("#formMsg").innerHTML='Please <a href="account.html?next=my-orders.html">sign in or create an account</a> to submit. Your answers will remain on this page.';return;}
- if(!type){$("#formMsg").textContent="Please choose a service.";return}
- const fd=new FormData($("#customForm")),set=questionSets[type];
- if(set.questions.some(([key])=>!String(fd.get(key)||"").trim())){$("#formMsg").textContent="Please answer all the questions for this service.";return}
- const names={graphic:"Graphic Design",presentation:"Presentation Design",website:"Website Development",other:"Other / Custom Request"};
- const details=set.questions.map(([key,label])=>label+": "+String(fd.get(key)||"").trim()).join("\n");
- const description="Selected service: "+names[type]+"\n\n"+details;
- btn.disabled=true;$("#formMsg").textContent="Sending request…";
- const {error}=await db.from("orders").insert({customer_id:user.id,order_type:"custom",title:$("#title").value.trim(),description,customer_budget:$("#budget").value.trim()||null,status:"pending_review",payment_status:"unpaid"}).select("id").single();
- if(error){$("#formMsg").textContent="Could not submit request: "+error.message;btn.disabled=false;return}
- $("#formMsg").textContent="Request sent. No payment is due yet. We'll reply in your order conversation.";
- $("#customForm").reset();$("#serviceQuestions").innerHTML='<p class="muted">Choose a service above to see its questions.</p>';btn.disabled=false;await loadOrders();
-});
-db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;if(user){$("#customerArea").classList.remove("hidden");$("#signedOut").classList.add("hidden");loadOrders()}else{$("#customerArea").classList.add("hidden");$("#signedOut").classList.remove("hidden")}});start();
-})();
-</script></body></html>
+start();
+})();</script></body></html>
