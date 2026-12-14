@@ -10,7 +10,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const say=(el,t)=>el.textContent=t;
 function show(id){["login","denied","panel"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id))}
 async function gate(sessionOverride){let session=sessionOverride;if(sessionOverride===undefined){const {data}=await db.auth.getSession();session=data.session}user=session?.user||null;if(!user){show("login");return}const {data:ok,error}=await db.rpc("is_admin");if(error||ok!==true){show("denied");return}show("panel");loadOrders();loadServices()}
-$("#loginForm").onsubmit=async e=>{e.preventDefault();say($("#loginMsg"),"Signing in…");const {error}=await db.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});if(error){say($("#loginMsg"),"Sign-in failed.");return}gate(data.session)};
+$("#loginForm").onsubmit=async e=>{e.preventDefault();say($("#loginMsg"),"Signing in…");const {data,error}=await db.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});if(error){say($("#loginMsg"),"Sign-in failed.");return}gate(data.session)};
 $("#signOut").onclick=async()=>{await db.auth.signOut({scope:"local"});gate(null)};
 $("#ordersTab").onclick=()=>{$("#ordersPanel").classList.remove("hidden");$("#servicesPanel").classList.add("hidden")};
 $("#servicesTab").onclick=()=>{$("#servicesPanel").classList.remove("hidden");$("#ordersPanel").classList.add("hidden")};
